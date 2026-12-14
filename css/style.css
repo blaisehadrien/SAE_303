@@ -1,0 +1,132 @@
+/* ==========================================================
+   Fortnite en chiffres : feuille de style (SAE 3.03)
+   1. Polices auto-hébergées  2. Variables  3. Base
+   4. Navigation  5. Hero et chiffres clés  6. Sections et cartes
+   7. Panneau de détail  8. Waffle  9. Tableaux  10. Footer
+   11. Pages texte  12. Responsive et accessibilité
+   ========================================================== */
+
+/* 1. Polices (hébergées sur le site : aucune requête vers un tiers) */
+@font-face{font-family:"Lilita One";src:url(../fonts/lilita-one-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Rubik;src:url(../fonts/rubik-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Rubik;src:url(../fonts/rubik-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Rubik;src:url(../fonts/rubik-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+
+/* 2. Variables de design */
+:root{--bg:#120a2e;--panel:#1d1050;--line:#3a2a85;--txt:#f1ecff;--mut:#b4acdc;
+--y:#ffe94d;--c:#35e0ff;--p:#ff5fcf;--g:#7dff9b;--v:#7a3bff;--spring:cubic-bezier(.3,1.8,.5,1);--w:min(1760px,95vw);color-scheme:dark}
+
+/* 3. Base */
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);background:radial-gradient(1400px 700px at 85% -10%,#4a21b066,transparent),radial-gradient(900px 500px at -5% 30%,#ff5fcf14,transparent),linear-gradient(#ffffff08 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/48px 48px,var(--bg);color:var(--txt);font:400 17px/1.6 Rubik,system-ui,sans-serif}
+h1,h2,h3,.num,.big{font-family:"Lilita One",Impact,sans-serif;font-weight:400;letter-spacing:.01em}
+a{color:var(--c)}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--y);color:#120a2e;padding:8px 14px;z-index:30;font-weight:600}
+.skip:focus{left:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 4. Navigation */
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;align-items:center;padding:10px max(18px,calc((100vw - var(--w)) / 2 + 28px));background:#120a2eee;border-bottom:2px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav b{font-family:"Lilita One",sans-serif;color:#120a2e;font-weight:400;font-size:22px;font-style:italic;letter-spacing:.03em}
+nav a.brand{margin-right:22px;padding:3px 16px;background:var(--y);color:#120a2e;box-shadow:3px 3px 0 var(--p);transform:skewX(-8deg)}
+nav a.brand:hover{background:var(--y);transform:skewX(-8deg) scale(1.08)}
+nav a{color:var(--mut);text-decoration:none;padding:6px 12px;border-radius:4px;transform:skewX(-8deg);font-weight:500;font-size:15px;transition:transform .3s var(--spring),background .2s}
+nav a:not(.brand):hover,nav a:not(.brand):focus-visible,nav a.actif{background:var(--ac,var(--y));color:#120a2e}
+nav a:not(.brand):hover{transform:skewX(-8deg) scale(1.1)}
+.nav-fin{margin-left:auto;display:flex;align-items:center;gap:14px;padding-left:20px;font-size:13px;color:var(--mut)}
+#progres{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,var(--p),var(--y),var(--c));transform:scaleX(0);transform-origin:left}
+
+/* 5. Hero et chiffres clés */
+header.hero{max-width:var(--w);margin:auto;padding:64px 28px 36px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+h1{font-size:clamp(84px,13vw,190px);line-height:.88;margin:0 0 26px;font-style:italic;transform:skewX(-6deg);text-shadow:6px 6px 0 var(--p)}
+h1 span{display:block;margin-top:14px;font-size:.2em;letter-spacing:.04em;color:var(--y);text-shadow:3px 3px 0 var(--v)}
+.hero p{max-width:56ch;color:var(--mut);font-size:19px;margin:0 0 26px}
+.cta{display:inline-block;background:var(--y);color:#120a2e;font-weight:600;text-decoration:none;padding:12px 26px;transform:skewX(-8deg);box-shadow:5px 5px 0 var(--p);transition:transform .3s var(--spring)}
+.cta:hover,.cta:focus-visible{transform:skewX(-8deg) scale(1.07)}.cta:active{transform:skewX(-8deg) scale(.94,1.06)}
+/* Encart du hero : les chiffres clés, en grille 2 x 2 */
+.hero .kpis{grid-template-columns:1fr 1fr;gap:22px;max-width:none;margin:0;padding:0}
+.hero .kpi{padding:22px 24px}
+.hero .kpi .num{font-size:clamp(34px,3.6vw,56px);white-space:nowrap}
+.hero .kpi small{font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:var(--w);margin:0 auto 30px;padding:0 28px}
+.kpi{display:block;background:var(--panel);border:2px solid var(--line);border-left:8px solid var(--ac,var(--c));padding:16px 18px;transform:skewX(-4deg);color:var(--txt);text-decoration:none;transition:transform .35s var(--spring)}
+.kpi:hover,.kpi:focus-visible{transform:skewX(-4deg) scale(1.06)}
+.kpi:active{transform:skewX(-4deg) scale(.93,1.07)}
+.kpi .num{font-size:44px;line-height:1;display:block}
+.kpi small{color:var(--mut);display:block;margin-top:6px;font-size:14px;line-height:1.35}
+
+/* 6. Sections et cartes */
+section{max-width:var(--w);margin:0 auto;padding:64px 28px 10px}
+section>h2{font-size:clamp(30px,5vw,48px);margin:0 0 8px;font-style:italic}
+/* Couleur d'accent de chaque section : reprise par son titre, ses cartes, son lien de menu et sa carte-chiffre */
+#argent,.kpi[href="#argent"],nav a[href="#argent"]{--ac:var(--p)}
+#joueurs,.kpi[href="#joueurs"],nav a[href="#joueurs"]{--ac:var(--c)}
+#ratios,.kpi[href="#ratios"],nav a[href="#ratios"]{--ac:var(--y)}
+#public,.kpi[href="#public"],nav a[href="#public"]{--ac:var(--g)}
+#stream,nav a[href="#stream"]{--ac:#a98bff}
+#synthese,nav a[href="#synthese"]{--ac:var(--y)}
+#sources,nav a[href="#sources"]{--ac:var(--c)}
+section>h2::before{content:"";display:inline-block;width:14px;height:.8em;background:var(--ac,var(--y));transform:skewX(-14deg);margin-right:14px;vertical-align:-.05em}
+section>p{max-width:70ch;color:var(--mut);margin:0 0 22px}
+.card{background:var(--panel);border:2px solid var(--line);border-top:5px solid var(--ac,var(--line));padding:18px;box-shadow:8px 8px 0 #0a0620}
+.chart{position:relative;height:400px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.duo .chart{height:350px}
+.lire{margin:0 0 16px;color:var(--mut);font-size:15px;line-height:1.5}
+.read{margin:14px 0 0;padding:10px 14px;border-left:5px solid var(--ac,var(--y));background:#ffffff0d;font-size:16px}
+.read b{color:var(--y);font-weight:600}
+.synthese ul{max-width:70ch;padding-left:22px}
+.synthese li{margin-bottom:10px}
+
+/* 7. Panneau de détail : caché tant qu'on n'a pas cliqué */
+.detail{display:none;margin-top:14px;padding:12px 16px;background:#0a0620;border:2px solid var(--ac,var(--y));gap:16px;align-items:center;flex-wrap:wrap;transform-origin:50% 100%}
+.detail.on{display:flex;animation:squish .7s cubic-bezier(.2,.8,.2,1)}
+.big{font-size:44px;line-height:1;color:var(--ac,var(--y))}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{padding:2px 10px;background:#ffffff14;border-radius:99px;font-size:14px}
+.chip.up{color:var(--g)}.chip.dn{color:var(--p)}
+.ev{margin:8px 0 0;font-size:14px;color:var(--c)}
+@keyframes squish{0%{transform:scale(.7,1.25);opacity:0}35%{transform:scale(1.08,.9);opacity:1}60%{transform:scale(.98,1.03)}100%{transform:none}}
+.pt{position:fixed;width:8px;height:8px;border-radius:3px;background:var(--y);pointer-events:none;z-index:20}
+
+/* 8. Waffle (genre) */
+.waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;max-width:300px;margin:18px auto 14px}
+.waffle i{aspect-ratio:1;background:var(--c);border-radius:6px;cursor:pointer;transition:transform .3s var(--spring)}
+.waffle i.f{background:var(--p)}
+.waffle i:hover{transform:scale(1.35,.7)}
+.waffle i.wave{animation:hop .65s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes hop{40%{transform:translateY(-12px) scale(.85,1.25)}70%{transform:scale(1.2,.8)}}
+.choix{display:flex;gap:10px;justify-content:center;margin-bottom:6px}
+.btn{font:500 15px Rubik,sans-serif;color:#120a2e;background:var(--c);border:0;border-radius:6px;padding:8px 16px;cursor:pointer;transition:transform .3s var(--spring)}
+.btn.f{background:var(--p)}
+.btn:hover{transform:scale(1.08)}.btn:active{transform:scale(.92,1.08)}
+
+/* 9. Alternative tableau (accessibilité + petits écrans) */
+details.tbl{margin-top:12px;font-size:15px}
+details.tbl summary{cursor:pointer;color:var(--c);padding:4px 0}
+.tbl table{width:100%;border-collapse:collapse;margin-top:8px}
+.tbl caption{text-align:left;color:var(--mut);padding-bottom:6px}
+.tbl th,.tbl td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}
+.tbl .an{background:none;border:0;color:var(--y);font:600 15px Rubik,sans-serif;cursor:pointer;text-decoration:underline;padding:0}
+
+/* 10. Footer */
+footer{max-width:var(--w);margin:60px auto 0;padding:34px 28px 50px;border-top:2px solid var(--line);color:var(--mut);font-size:15px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px}
+footer h2{font-size:20px;color:var(--y);margin:0 0 10px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:6px}
+.fin{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:13px}
+
+/* 11. Pages texte (mentions légales) */
+.texte{max-width:820px;margin:0 auto;padding:50px 20px 0}
+.texte h1{font-size:clamp(36px,7vw,64px);text-shadow:4px 4px 0 var(--p)}
+.texte h2{font-size:28px;color:var(--y);margin:34px 0 8px}
+.texte mark{background:var(--y);color:#120a2e;padding:0 6px;border-radius:3px}
+
+/* 12. Responsive et mouvement réduit */
+@media(max-width:960px){header.hero{grid-template-columns:1fr;gap:34px}}
+@media(max-width:760px){.duo{grid-template-columns:1fr}header.hero{padding-top:40px}}
+@media(max-width:560px){.hero .kpis{grid-template-columns:1fr}h1{font-size:clamp(72px,26vw,120px)}.chart,.duo .chart{height:270px}body{font-size:16px}.big{font-size:36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.detail.on,.waffle i.wave{animation:none}}

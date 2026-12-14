@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="fmy-icon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="fmy-icon-32.png?v=2">
+<link rel="apple-touch-icon" href="fmy-apple-touch.png?v=2">
+<link rel="stylesheet" href="css/style.css">
+<title>FMY | Fortnite Master Yoonchae : l’évolution de Fortnite en chiffres</title>
+<meta name="description" content="Data visualisation interactive : revenus, joueurs, public et streaming de Fortnite de 2017 à 2023. Projet SAÉ 3.03, BUT MMI.">
+<script src="js/vendor/chart.umd.js" defer></script>
+<script src="data/fortnite.js" defer></script>
+<script src="js/script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<nav aria-label="Chapitres"><a class="brand" href="#contenu"><b>FMY</b></a><a href="#argent">Revenus</a><a href="#joueurs">Joueurs</a><a href="#ratios">Ratios</a><a href="#public">Public</a><a href="#stream">Streaming</a><a href="#synthese">Synthèse</a><a href="#sources">Sources</a>
+<div class="nav-fin"><a href="mentions-legales.html">Mentions légales</a></div><div id="progres" aria-hidden="true"></div></nav>
+
+<main id="contenu">
+<header class="hero">
+<div>
+<h1>FMY<span>Fortnite Master Yoonchae</span></h1>
+<p>De 20 millions de joueurs en 2017 à 650 millions en 2023, Fortnite a changé d’échelle. Revenus, joueurs, public, streaming : six séries de données pour suivre son évolution. Cliquez sur un graphique pour voir le détail d’une année.</p>
+<a class="cta" href="#argent">Explorer les données</a>
+</div>
+<div class="kpis">
+<a class="kpi" href="#joueurs"><span class="num" data-n="650" data-s=" M">650 M</span><small>joueurs inscrits en 2023, contre 20 M en 2017</small></a>
+<a class="kpi" href="#ratios"><span class="num" data-n="126" data-s=" M">126 M</span><small>joueurs actifs par mois en 2023, un record sur la période</small></a>
+<a class="kpi" href="#argent"><span class="num" data-n="5.4" data-s=" Md$" data-d="1">5,4 Md$</span><small>de revenus en 2018, le plus haut de la série</small></a>
+<a class="kpi" href="#public"><span class="num" data-n="62.7" data-s=" %" data-d="1">62,7 %</span><small>des joueurs ont entre 18 et 24 ans</small></a>
+</div>
+</header>
+
+
+<section id="argent" aria-labelledby="t-argent">
+<h2 id="t-argent">L’argent : un pic dès 2018</h2>
+<p>Revenus annuels en milliards de dollars. Ils ne suivent pas la croissance du nombre de joueurs.</p>
+<div class="card"><p class="lire">Chaque barre représente ce que Fortnite a rapporté sur une année entière, en milliards de dollars. Plus la barre est haute, plus l’année a été rentable.</p>
+<div class="chart"><canvas id="rev" role="img" aria-label="Diagramme en barres des revenus annuels de Fortnite de 2018 à 2023. Détail dans le tableau sous le graphique."></canvas></div>
+<p class="read">5,4 Md$ en 2018, creux à 3,4 Md$ en 2020, rebond à 4,8 Md$ en 2021, puis 3,5 Md$ en 2023.</p></div>
+</section>
+
+<section id="joueurs" aria-labelledby="t-joueurs">
+<h2 id="t-joueurs">Les joueurs : inscrits et actifs</h2>
+<p>Le nombre de comptes explose, mais les joueurs réellement actifs chaque mois progressent bien plus lentement.</p>
+<div class="duo">
+<div class="card"><p class="lire">Chaque point indique le nombre de joueurs inscrits cette année-là, en millions. Un compte compte même quand son propriétaire ne joue plus.</p>
+<div class="chart"><canvas id="users" role="img" aria-label="Courbe des joueurs inscrits, de 20 millions en 2017 à 650 millions en 2023."></canvas></div><p class="read">20 M d’inscrits en 2017, 650 M en 2023.</p></div>
+<div class="card"><p class="lire">Chaque point indique le nombre de joueurs actifs sur un mois, en millions : ceux qui jouent vraiment, contrairement aux simples inscrits.</p>
+<div class="chart"><canvas id="mau" role="img" aria-label="Courbe des joueurs actifs par mois, de 78 millions en 2018 à 126 millions en 2023."></canvas></div><p class="read">Les actifs passent de 78 M en 2018 à 126 M en 2023, avec un recul en 2019.</p></div>
+</div>
+</section>
+
+<section id="ratios" aria-labelledby="t-ratios">
+<h2 id="t-ratios">Actifs et revenus : deux ratios</h2>
+<p>Deux ratios calculés à partir des données, pour croiser les séries.</p>
+<div class="duo">
+<div class="card"><p class="lire">On divise les joueurs actifs par les joueurs inscrits de la même année. Plus la courbe descend, plus la part des comptes qui jouent encore est faible.</p>
+<div class="chart"><canvas id="ratio" role="img" aria-label="Courbe de la part des inscrits actifs dans le mois, de 62 % en 2018 à 19 % en 2023."></canvas></div><p class="read">En 2018, 62 % des inscrits jouaient dans le mois (actifs par mois ÷ inscrits). Ils ne sont plus que 19 % en 2023.</p></div>
+<div class="card"><p class="lire">Les revenus de l’année sont divisés par le nombre de joueurs actifs par mois. Chaque barre donne donc, en dollars, ce qu’un joueur actif a rapporté en moyenne.</p>
+<div class="chart"><canvas id="rpp" role="img" aria-label="Barres du revenu par joueur actif, d’environ 69 dollars en 2018 à 28 dollars en 2023."></canvas></div><p class="read">Un joueur actif rapportait environ 69 $ en 2018, contre 28 $ en 2023 (revenus annuels ÷ joueurs actifs par mois). Calcul indicatif.</p></div>
+</div>
+</section>
+
+<section id="public" aria-labelledby="t-public">
+<h2 id="t-public">Le public : jeune et masculin</h2>
+<p>Qui joue ? La réponse est très tranchée.</p>
+<div class="duo">
+<div class="card"><p class="lire">Chaque barre montre la part des joueurs d’une tranche d’âge, en pourcentage. Les cinq barres additionnées font 100 %.</p>
+<div class="chart"><canvas id="age" role="img" aria-label="Barres horizontales de la répartition des joueurs par tranche d’âge : 62,7 % ont entre 18 et 24 ans."></canvas></div><p class="read">85,2 % des joueurs ont moins de 35 ans (18-24 et 25-34 cumulés).</p></div>
+<div class="card">
+<p class="lire">Les 100 carrés représentent 100 joueurs : un carré par joueur, bleu pour un homme, rose pour une femme. Cliquez sur un carré ou sur un bouton pour mettre un groupe en avant.</p>
+<div class="waffle" id="waffle" role="img" aria-label="100 carrés représentant 100 joueurs : environ 90 hommes et 10 femmes."></div>
+<div class="choix"><button class="btn" data-g="m">Hommes</button><button class="btn f" data-g="f">Femmes</button></div>
+<div class="detail" id="d-gender" role="status"></div>
+<p class="read">Près de 9 joueurs sur 10 sont des hommes (89,7 %). Le waffle arrondit à 90 contre 10.</p></div>
+</div>
+</section>
+
+<section id="stream" aria-labelledby="t-stream">
+<h2 id="t-stream">Le streaming : le pic est derrière nous</h2>
+<p>Millions d’heures de Fortnite regardées sur Twitch, par année.</p>
+<div class="card"><p class="lire">Chaque barre indique combien d’heures de Fortnite ont été regardées sur Twitch dans l’année, en millions d’heures. Cela mesure l’audience du streaming, pas le nombre de joueurs.</p>
+<div class="chart"><canvas id="hours" role="img" aria-label="Barres des heures regardées par année : pic à 1 664 millions en 2020, 751 millions en 2023."></canvas></div>
+<p class="read">Pic à 1 664 M d’heures en 2020, puis 738 M en 2022, soit moins de la moitié. 2023 remonte à peine, à 751 M.</p></div>
+</section>
+
+<section id="synthese" class="synthese" aria-labelledby="t-synthese">
+<h2 id="t-synthese">Synthèse</h2>
+<ul>
+<li>Les inscrits passent de 20 M en 2017 à 650 M en 2023, soit plus de 32 fois plus.</li>
+<li>Les revenus reculent de 5,4 Md$ en 2018 à 3,5 Md$ en 2023 (environ −35 %), malgré un rebond à 4,8 Md$ en 2021.</li>
+<li>Les comptes sont de moins en moins actifs : 62 % des inscrits jouaient dans le mois en 2018, 19 % en 2023. Le revenu par joueur actif tombe d’environ 69 $ à 28 $.</li>
+<li>Le public est jeune et masculin : 85,2 % des joueurs ont moins de 35 ans et 89,7 % sont des hommes.</li>
+<li>Les heures regardées sur Twitch perdent environ 55 % entre le pic de 2020 (1 664 M) et 2023 (751 M).</li>
+</ul>
+<p>Les séries viennent de sites différents et ne couvrent pas toutes les mêmes années. Les ratios sont des calculs indicatifs.</p>
+</section>
+
+<section id="sources" aria-labelledby="t-sources">
+<h2 id="t-sources">Sources des données</h2>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Epic_Games_v._Apple">Wikipedia : Epic Games v. Apple</a></li>
+<li><a href="https://fortnite.gg/stats">fortnite.gg : statistiques</a></li>
+<li><a href="https://www.businessofapps.com/data/fortnite-statistics/">Business of Apps : Fortnite statistics</a></li>
+<li><a href="https://www.esportsearnings.com/games/534-fortnite">Esports Earnings : Fortnite</a></li>
+<li><a href="https://sullygnome.com/">SullyGnome</a></li>
+<li><a href="https://twitchtracker.com/games/33214">TwitchTracker : Fortnite</a></li>
+</ul>
+</section>
+</main>
+<footer>
+<div class="fgrid">
+<div><h2>Le projet</h2><p>FMY (Fortnite Master Yoonchae) est un site de data visualisation réalisé dans le cadre de la SAÉ 3.03 « Concevoir des visualisations de données », BUT MMI, année 2026-2027. Thème : l’évolution de Fortnite de 2017 à 2023.</p></div>
+<div><h2>L’équipe</h2><ul><li>Yasser Sakhi</li><li>Curthis Ndombi Bukaka</li><li>Hadrien Blaise</li></ul></div>
+<div><h2>Liens utiles</h2><ul><li><a href="index.html#sources">Sources des données</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="https://github.com/blaisehadrien/SAE_303">Code source sur GitHub</a></li></ul></div>
+</div>
+<p class="fin">Fortnite est une marque d’Epic Games, Inc. FMY (Fortnite Master Yoonchae) est un projet pédagogique, non commercial, sans lien avec Epic Games. Aucun cookie, aucun traceur, aucune donnée personnelle collectée. © 2026 Yasser Sakhi, Curthis Ndombi Bukaka, Hadrien Blaise.</p>
+</footer>
+</body>
+</html>
